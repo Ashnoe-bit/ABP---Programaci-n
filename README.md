@@ -1,15 +1,14 @@
 # ABP-Programación
 
-1. *Descripción del Proyecto y Problemática que Resuelve*
-Problemática: Tener sitios separados para moda, mascotas y lectura/comunidad BL dispersa la experiencia del usuario y obliga a repetir configuraciones, rutas y bases de datos innecesariamente.
+1. *Descripción del Proyecto y Problemática que Resuelve Problemática:* Tener sitios separados para moda, mascotas y lectura/comunidad BL dispersa la experiencia del usuario y obliga a repetir configuraciones, rutas y bases de datos innecesariamente.
 
-Solución: Un proyecto en Django que reúne 3 aplicaciones independientes en un mismo ecosistema web: Estilos de Ropa (outfits y tendencias), Mascotas (cuidado, perfiles y adopción) y Kusuka & Sojou (historia y universo BL).
+*Solución:* Un proyecto en Django que reúne 3 aplicaciones independientes en un mismo ecosistema web: Estilos de Ropa (outfits y tendencias), Mascotas (cuidado, perfiles y adopción) y Kusuka & Sojou (historia y universo BL).
 
-2. Características Claves del Sitio
-👗 Estilos de Ropa: Catálogo de prendas, combinaciones de outfits y exploración por estilos.
+2. *Características Claves del Sitio*
+👗 *Estilos de Ropa:* Catálogo de prendas, combinaciones de outfits y exploración por estilos.
 
-🐾 Mascotas: Registro de mascotas, guías de cuidado y espacio de adopción.
+🐾 *Mascotas:* Registro de mascotas, guías de cuidado y espacio de adopción.
 
-💜 Kusuka & Sojou (BL): Capítulos, fichas de personajes y contenido de la historia BL.
+💜 *Kusuka & Sojou (BL):* Capítulos, fichas de personajes y contenido de la historia BL.
 
-🧩 Independencia por App: Cada aplicación maneja sus propias vistas, plantillas y modelos dentro del mismo proyecto Django.
+🧩 *Independencia por App:* Cada aplicación maneja sus propias vistas, plantillas y modelos dentro del mismo proyecto Django.
