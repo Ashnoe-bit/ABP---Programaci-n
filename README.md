@@ -48,37 +48,45 @@
 |  Tablas: Ropa | Mascotas | K&S    |
 +-----------------------------------+
 
-4. Diagrama del Patrón MVT (Model-View-Template) — Flujo de una Petición4. Diagrama del Patrón MVT (Model-View-Template) — Flujo de una Petición
+3. Arquitectura Cliente-Servidor (Navegador ↔ Django ↔ BD)
+   
+Navegador Web (Cliente)
+├── App: Estilos de Ropa (Outfits y Catálogo)
+├── App: Mascotas (Perfiles, Cuidado y Adopción)
+└── App: BL - Kusuka & Sojou (Historia y Personajes)
+        │
+        ▼  Petición HTTP (GET / POST)
+        ▲  Respuesta HTML
+        │
+Servidor Django (Backend)
+├── urls.py (Enruta la petición a la app correspondiente)
+├── Vistas, Modelos y Plantillas de cada app (Ropa | Mascotas | Kusuka & Sojou)
+└── Django ORM / models.py (Traduce operaciones a SQL)
+        │
+        ▼  Consultas SQL / Datos
+        ▲  Registros
+        │
+Base de Datos (BD)
+├── Tablas: Estilos de Ropa
+├── Tablas: Mascotas
+└── Tablas: Kusuka & Sojou (BL)
 
-[ Usuario / Navegador ]
-             |
-             | (1) Peticion HTTP
-             v
-  +---------------------+
-  |   urls.py (Rutas)   |
-  +----------+----------+
-             |
-             | (2) Llama a la vista
-             v
-  +---------------------+
-  |  View (views.py)    |
-  +----+-----------+----+
-       |           ^
-       | (3) Pide  | (4) Devuelve
-       |  datos    |  registros
-       v           |
-  +---------------------+
-  | Model (models.py)   |
-  |   y Base de Datos   |
-  +---------------------+
-       |
-       | (5) Envia contexto (desde View)
-       v
-  +---------------------+
-  | Template (HTML)     |
-  +----------+----------+
-             |
-             | (6) Respuesta HTTP (HTML listo)
-             v
-  [ Pantalla del Usuario ]
+4. Patrón MVT (Model-View-Template) — Flujo de una Petición
 
+   [ Usuario / Navegador ]
+          │
+          ▼  (1) Petición HTTP
+    [ urls.py ]
+          │
+          ▼  (2) Llama a la vista
+  [ View (views.py) ]
+      │          ▲
+      │(3)Pide   │(4)Devuelve
+      ▼          │
+[ Model (models.py) & BD ]
+          │
+          ▼  (5) Envía contexto (desde View)
+ [ Template (HTML) ]
+          │
+          ▼  (6) Respuesta HTTP (HTML renderizado)
+[ Pantalla del Usuario ]
