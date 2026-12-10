@@ -13,40 +13,40 @@
 
 🧩 *Independencia por App:* Cada aplicación maneja sus propias vistas, plantillas y modelos dentro del mismo proyecto Django.
 
-
-+-------------------------------------------------------------------------+
-|                        NAVEGADOR WEB (CLIENTE)                          |
-+------------------------+------------------------+-----------------------+
-|    Estilos de Ropa     |        Mascotas        |   BL: Kusuka&Sojou    |
-|  Outfits y Catalogo    |  Perfiles y Cuidado    | Historia y Personajes |
-+-----------+------------+-----------+------------+-----------+-----------+
-            |                        |                        |
-            +------------------------+------------------------+
-                                     |
-                 ( Peticiones HTTP: GET / POST  <-->  HTML )
-                                     |
-+------------------------------------v------------------------------------+
-|                        SERVIDOR DJANGO (BACKEND)                        |
-|                                                                         |
-|                           +-------------------+                         |
-|                           |      urls.py      |                         |
-|                           +---------+---------+                         |
-|             +-----------------------+-----------------------+           |
-|             v                       v                       v           |
-|     +---------------+       +---------------+       +---------------+   |
-|     |   App Ropa    |       | App Mascotas  |       | App BL: K&S   |   |
-|     | views/models/ |       | views/models/ |       | views/models/ |   |
-|     |   templates   |       |   templates   |       |   templates   |   |
-|     +-------+-------+       +-------+-------+       +-------+-------+   |
-|             +-----------------------+-----------------------+           |
-|                                     |                                   |
-|                                     v                                   |
-|                           +-------------------+                         |
-|                           |    Django ORM     |                         |
-|                           +---------+---------+                         |
-+-------------------------------------|-----------------------------------+
-                                      |
-                           ( Consultas SQL / Datos )
++-----------------------------------+
+|      NAVEGADOR WEB (CLIENTE)      |
+|-----------------------------------|
+|  1. App Estilos de Ropa (Outfits) |
+|  2. App Mascotas (Cuidado/Adop.)  |
+|  3. App BL: Kusuka & Sojou        |
++-----------------+-----------------+
+                  |
+                  |  Peticiones HTTP (GET / POST)
+                  |  Respuestas HTML
+                  v
++-----------------+-----------------+
+|     SERVIDOR DJANGO (BACKEND)     |
+|-----------------------------------|
+|             urls.py               |
+|                |                  |
+|    +-----------+-----------+      |
+|    |           |           |      |
+|    v           v           v      |
+| [Ropa]    [Mascotas]  [Kusuka&S] |
+|    |           |           |      |
+|    +-----------+-----------+      |
+|                |                  |
+|                v                  |
+|         Django ORM (models)       |
++-----------------+-----------------+
+                  |
+                  |  Consultas SQL / Datos
+                  v
++-----------------+-----------------+
+|         BASE DE DATOS (BD)        |
+|-----------------------------------|
+|  Tablas: Ropa | Mascotas | K&S    |
++-----------------------------------+L / Datos )
                                       |
 +-------------------------------------v-----------------------------------+
 |                            BASE DE DATOS (BD)                           |
