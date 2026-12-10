@@ -47,3 +47,38 @@
 |-----------------------------------|
 |  Tablas: Ropa | Mascotas | K&S    |
 +-----------------------------------+
+
+4. Diagrama del Patrón MVT (Model-View-Template) — Flujo de una Petición4. Diagrama del Patrón MVT (Model-View-Template) — Flujo de una Petición
+
+[ Usuario / Navegador ]
+             |
+             | (1) Peticion HTTP
+             v
+  +---------------------+
+  |   urls.py (Rutas)   |
+  +----------+----------+
+             |
+             | (2) Llama a la vista
+             v
+  +---------------------+
+  |  View (views.py)    |
+  +----+-----------+----+
+       |           ^
+       | (3) Pide  | (4) Devuelve
+       |  datos    |  registros
+       v           |
+  +---------------------+
+  | Model (models.py)   |
+  |   y Base de Datos   |
+  +---------------------+
+       |
+       | (5) Envia contexto (desde View)
+       v
+  +---------------------+
+  | Template (HTML)     |
+  +----------+----------+
+             |
+             | (6) Respuesta HTTP (HTML listo)
+             v
+  [ Pantalla del Usuario ]
+
