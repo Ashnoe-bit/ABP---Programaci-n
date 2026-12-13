@@ -1,12 +1,12 @@
 # ABP-Programación
 
 Integrantes: 
-Paladines Bustamante Keyla
-Sanchez Solange
-Orozco Emily
-Montiel Scarleth
-Cordova Brianna
-Navarro Ashley
+Paladines Bustamante Keyla,
+Sanchez Solange,
+Orozco Emily,
+Montiel Scarleth,
+Cordova Brianna,
+Navarro Ashley,
 
 1. *Descripción del Proyecto y Problemática que Resuelve Problemática:* Tener sitios separados para moda, mascotas y lectura/comunidad BL dispersa la experiencia del usuario y obliga a repetir configuraciones, rutas y bases de datos innecesariamente.
 
